@@ -35,5 +35,6 @@ cp $work/mod/code.bin $work/mod/exheader.bin $mods/
 cp $resto/romfs/layout/* $mods/romfs/layout/
 cp $here/config/touch_controls.toml $zakuro/touch_controls.toml
 cp $here/target/release/mm3d "$app/Contents/MacOS/mm3d"
+cp $here/app/launch "$app/Contents/MacOS/launch"
 codesign --force --deep -s - "$app"
 echo "installed into $app"
