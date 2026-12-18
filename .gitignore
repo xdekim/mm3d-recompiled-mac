@@ -1,0 +1,4 @@
+# the game's code, as C and as patched binaries, never goes in git
+/code/
+/build-mod/
+/target/

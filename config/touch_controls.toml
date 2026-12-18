@@ -1,0 +1,25 @@
+# Per game: controller buttons that touch the bottom screen (320x240), buttons that press
+# a combination of console buttons (chords), and a button that switches to big screens
+# side by side while the touch screen is needed (the touchpad touches then).
+# "C" is the DualSense touchpad click.
+
+# The Legend of Zelda: Majora's Mask 3D (USA) with Project Restoration + HD HUD, DekUI-like controls.
+# Restoration's own: Select items, Start notebook, ZR+X/ZR+Y items I/II, ZR+A ocarina,
+# ZR+Start quest status, ZR+Select map, ZL pictograph box, D-pad masks.
+["0004000000125500"]
+toggle = "C"                 # touchpad click: big screens on/off
+menu_layout = "side_by_side"
+auto_menu = "mm3d"            # menus and file select show both screens on their own
+
+["0004000000125500".chords]
+LeftTrigger2 = ["ZR", "X"]   # L2: item I
+RightTrigger2 = ["ZR", "Y"]  # R2: item II
+Start = ["Select"]           # Options: items menu
+Select = ["ZR", "Select"]    # Create: map
+LeftThumb = ["ZL"]           # L3: pictograph box
+
+["0004000000125500".menu_chords]
+Select = ["B"]               # Create in a menu: back, closes the map it opened
+
+["0004000000125500".touch]
+RightThumb = [31, 23]        # R3: View (first person)
