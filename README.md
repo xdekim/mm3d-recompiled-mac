@@ -20,7 +20,7 @@ In Zakuro (useful for any game):
 - **MetalFX frame generation** (macOS 26+): a picture in between each two of a 30 FPS game, made by
   MetalFX Frame Interpolation from real per-pixel motion vectors and depth. The HUD is handed to MetalFX
   as its own layer, so it doesn't warp. On with "Frame interpolation"; "MetalFX frame generation" in
-  Settings turns it off.
+  Settings turns it off. A menu's background and its turning item come out right in the pictures in between.
 - Fixes to frame pacing: an in-between picture is never dropped while catching up, frames whose draws
   jump still get one, the frame pair follows the screen, not the buffer it's drawn into.
 - A **frame timing overlay** (Settings → Interface → Show frame timing): a graph of how long each picture
@@ -30,6 +30,9 @@ In Zakuro (useful for any game):
 
 For Majora's Mask 3D only:
 
+- **16:9** (or 21:9): Settings for the game → Top screen shape. The game's draws into the top screen are
+  squeezed across before clipping, so the 3D shows more of the world at the sides and the HUD and menus keep
+  their shape once the screen is stretched. Fades and other 2D covering the whole screen are left as they are.
 - the pause menus (Items, Masks, Gear, map) drawn on the top screen like DekUI's, pages on L1/R1,
   a hint bar, PlayStation button marks;
 - the title and file select side by side, play on the top screen only.
