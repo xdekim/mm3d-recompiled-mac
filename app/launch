@@ -2,6 +2,6 @@
 # Starts the recompiled Majora's Mask 3D with the user's own dump.
 here="$(cd "$(dirname "$0")" && pwd)"
 rom="$HOME/ROMs/3ds/Legend of Zelda, The - Majora's Mask 3D (USA) (En,Fr,Es) (Rev 1).3ds"
-# MoltenVK has no mailbox mode, and fifo makes the game wait on the display: dropped frames
-export ZAKURO_PRESENT_MODE="${ZAKURO_PRESENT_MODE:-immediate}"
+# fifo, in step w/ the display: no tearing, and frame interpolation's pictures each get a refresh
+export ZAKURO_PRESENT_MODE="${ZAKURO_PRESENT_MODE:-fifo}"
 exec "$here/mm3d" --fullscreen --new3ds "$@" "$rom"
