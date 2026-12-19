@@ -19,7 +19,7 @@ auto_menu = "mm3d"            # menus and file select show both screens on their
 LeftTrigger2 = ["ZR", "X"]   # L2: item I
 RightTrigger2 = ["ZR", "Y"]  # R2: item II
 Start = ["Select"]           # Options: items menu
-Select = ["ZR", "Select"]    # Create: map
+# the map is R from Items, as in DekUI
 LeftThumb = ["ZL"]           # L3: pictograph box
 
 ["0004000000125500".menu_chords]
