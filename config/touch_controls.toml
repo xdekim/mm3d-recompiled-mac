@@ -10,8 +10,9 @@
 toggle = "C"                 # touchpad click: big screens on/off
 # menus: the big top screen with the bottom one beside it at half its scale
 menu_layout = "large_top"
-# true draws the items/masks menus on the top screen instead (DekUI's way, needs the hooked code)
-menus_on_top = false
+# Items and Masks drawn on the top screen, laid out like DekUI's (needs the hooked code);
+# other menus show the big top screen with the bottom one beside it
+menus_on_top = true
 auto_menu = "mm3d"            # menus and file select show both screens on their own
 
 ["0004000000125500".chords]

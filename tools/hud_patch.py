@@ -10,9 +10,11 @@ DISPLAY = [(0x7d42c8, 0xe2033902, 0xe3a03000), (0x7d44e4, 0x12033001, 0x13a03000
 VISIBILITY = [(0x7d42fc, 0xe155000c), (0x7d430c, 0xe3550000), (0x7d4348, 0xe155000c),
               (0x7d4374, 0xe15c0000), (0x7d4380, 0xe3500000), (0x7d43bc, 0xe15c0000)]
 
-# svcs DekUI puts at the UI manager's draw loop (src/mm3d/native_inventory.h), which Zakuro's
-# mm3d_menus answers: a screen's queue drawn, a layout's draw begun and ended
-HOOKS = [(0x126814, 0xe1a04000, 0xffff1), (0x1262f0, 0xe2842008, 0xffff2), (0x1262fc, 0xe5860000, 0xffff3)]
+# svcs DekUI puts at the pause page's draw and the UI manager's draw loop (src/mm3d/native_inventory.h), which Zakuro's
+# mm3d_menus answers: the Items/Masks page opened and closed, its item model drawn, a screen's queue drawn,
+# a layout's draw begun and ended
+HOOKS = [(0x5c250c, 0xe1a04000, 0xfffe0), (0x5c27dc, 0xe1a04000, 0xfffe1), (0x111c6c, 0xe1a04000, 0xfffe2),
+         (0x1122e4, 0xe1a01006, 0xfffe3), (0x1122ec, 0xe320f000, 0xfffe4), (0x120648, 0xe0870108, 0xfffe5), (0x59e3e8, 0xe1a04000, 0xffff0), (0x126814, 0xe1a04000, 0xffff1), (0x1262f0, 0xe2842008, 0xffff2), (0x1262fc, 0xe5860000, 0xffff3)]
 
 code = bytearray(open(sys.argv[1], 'rb').read())
 patches = [(pc, old, 0xef000000 | 0xf00000 | number) for pc, old, number in HOOKS] + DISPLAY + [(pc, old, 0xe35c0002 if i in (1, 4) else 0xe35c0001) for i, (pc, old) in enumerate(VISIBILITY)]
