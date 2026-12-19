@@ -7,7 +7,7 @@ here=${0:A:h:h}
 home=$1 replay=$2 frames=$3 shots=$4
 rom="$HOME/ROMs/3ds/Legend of Zelda, The - Majora's Mask 3D (USA) (En,Fr,Es) (Rev 1).3ds"
 recomp=$here/../3dsrecomp/target/release/3dsrecomp
-resto=$here/../tools-ext/dekui-src/resources/mm3d/project-restoration
+resto=${DEKUI:-$here/../tools-ext/dekui-src}/resources/mm3d/project-restoration
 work=$here/build-mod
 mods="$home/Library/Application Support/zakuro/mods/0004000000125500"
 export PATH=/opt/homebrew/opt/rustup/bin:$PATH

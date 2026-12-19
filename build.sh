@@ -2,12 +2,12 @@
 # Rebuilds Majora's Mask 3D (USA, Rev 1) recompiled w/ Project Restoration + HD HUD and
 # DekUI's HUD patch, then installs it into the app and Zakuro's mod folder.
 #   ./build.sh [rom]
-# needs ../3dsrecomp (branch mm3d-single-screen), ../zakuro (same branch), ../tools-ext/dekui-src
+# needs ../3dsrecomp and ../zakuro (xdekim's forks), and DekUI in ../tools-ext/dekui-src (or $DEKUI), see README.md
 set -e
 here=${0:A:h}
-rom=${1:-$HOME/ROMs/3ds/Legend of Zelda, The - Majora\'s Mask 3D (USA) (En,Fr,Es) (Rev 1).3ds}
+rom=${1:-${MM3D_ROM:-$HOME/ROMs/3ds/Legend of Zelda, The - Majora\'s Mask 3D (USA) (En,Fr,Es) (Rev 1).3ds}}
 recomp=$here/../3dsrecomp/target/release/3dsrecomp
-resto=$here/../tools-ext/dekui-src/resources/mm3d/project-restoration
+resto=${DEKUI:-$here/../tools-ext/dekui-src}/resources/mm3d/project-restoration
 work=$here/build-mod
 app="$HOME/Applications/Majora's Mask 3D Recompiled.app"
 zakuro="$HOME/Library/Application Support/zakuro"
@@ -34,6 +34,13 @@ mkdir -p $mods/romfs/layout
 cp $work/mod/code.bin $work/mod/exheader.bin $mods/
 cp $resto/romfs/layout/* $mods/romfs/layout/
 cp $here/config/touch_controls.toml $zakuro/touch_controls.toml
+# the app bundle, made the first time w/ MoltenVK in it
+if [[ ! -f "$app/Contents/Info.plist" ]]; then
+  mkdir -p "$app/Contents/MacOS" "$app/Contents/Frameworks" "$app/Contents/Resources"
+  cp $here/app/Info.plist "$app/Contents/Info.plist"
+  moltenvk=$(brew --prefix molten-vk)/lib/libMoltenVK.dylib
+  [[ -f $moltenvk ]] && cp $moltenvk "$app/Contents/Frameworks/"
+fi
 cp $here/target/release/mm3d "$app/Contents/MacOS/mm3d"
 cp $here/app/launch "$app/Contents/MacOS/launch"
 codesign --force --deep -s - "$app"
