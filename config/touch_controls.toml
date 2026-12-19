@@ -8,7 +8,10 @@
 # ZR+Start quest status, ZR+Select map, ZL pictograph box, D-pad masks.
 ["0004000000125500"]
 toggle = "C"                 # touchpad click: big screens on/off
-menu_layout = "side_by_side"
+# menus: the big top screen with the bottom one beside it at half its scale
+menu_layout = "large_top"
+# true draws the items/masks menus on the top screen instead (DekUI's way, needs the hooked code)
+menus_on_top = false
 auto_menu = "mm3d"            # menus and file select show both screens on their own
 
 ["0004000000125500".chords]
